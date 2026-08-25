@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minjun’s Academy — Skills Lab</title>
+<style>
+:root{--bg:#f7f9fc;--panel:#ffffff;--panel2:#f1f5fa;--accent:#1769e0;--white:#172033;--muted:#647084;--line:#dce3ed}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% 5%,#e4efff 0,transparent 30%),linear-gradient(145deg,#ffffff,#f5f8fc 60%,#eef3f9);color:var(--white);font-family:Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:#ffffffeb;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:950}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-weight:700;font-size:14px}
+nav a:hover{color:var(--accent)}
+.hero{min-height:610px;display:grid;place-items:center;padding:80px 7%;position:relative;overflow:hidden}
+.hero:after{content:"⚽";position:absolute;font-size:280px;right:-20px;bottom:-90px;opacity:.055;transform:rotate(-15deg)}
+.hero-inner{max-width:1050px;width:100%;position:relative;z-index:2}
+.badge{display:inline-block;padding:8px 12px;border:1px solid #2d6741;border-radius:999px;color:var(--accent);font-weight:900;font-size:12px;letter-spacing:1.5px}
+h1{font-size:clamp(48px,8vw,92px);line-height:.91;margin:20px 0;letter-spacing:-4px}
+h1 span{color:var(--accent)}
+.hero p{max-width:650px;color:var(--muted);font-size:18px;line-height:1.7}
+.cta{display:inline-flex;margin-top:22px;padding:14px 20px;border-radius:12px;background:var(--accent);color:#ffffff;text-decoration:none;font-weight:950;box-shadow:0 10px 35px #1769e024}
+section{max-width:1150px;margin:auto;padding:55px 6%}
+.heading{margin-bottom:26px}.heading small{color:var(--accent);font-weight:900;letter-spacing:2px}.heading h2{font-size:38px;margin:8px 0}.heading p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.skill{cursor:pointer;text-align:left;color:var(--white);background:linear-gradient(145deg,#ffffff,#f4f7fb);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.25s;position:relative;overflow:hidden}
+.skill:hover{transform:translateY(-7px);border-color:#1769e0;box-shadow:0 18px 45px #17335a1a}
+.skill .num{position:absolute;right:18px;top:16px;color:#47735a;font-weight:900}
+.skill .emoji{font-size:38px}.skill h3{font-size:21px;margin:14px 0 7px}.skill p{color:var(--muted);line-height:1.5;margin:0}.skill .go{display:block;color:var(--accent);font-size:12px;font-weight:900;margin-top:18px}
+.detail-wrap{display:none}.detail-wrap.active{display:block}
+.detail{background:linear-gradient(145deg,#ffffff,#f1f5fa);border:1px solid #2b5739;border-radius:25px;padding:30px;box-shadow:0 20px 70px #0005}
+.detail-top{display:flex;justify-content:space-between;gap:20px;align-items:start}.detail h2{font-size:34px;margin:5px 0}.detail-intro{color:var(--muted);line-height:1.6;max-width:700px}
+.close{border:1px solid var(--line);background:#f3f6fa;color:var(--white);padding:9px 13px;border-radius:10px;cursor:pointer}
+.steps{display:grid;gap:13px;margin-top:25px}.step{display:grid;grid-template-columns:44px 1fr;gap:15px;padding:18px;border-radius:16px;background:#f7f9fc;border:1px solid #dce3ed}
+.step-num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#ffffff;font-weight:950}.step h4{margin:2px 0 7px;font-size:17px}.step p{margin:0;color:var(--muted);line-height:1.55}
+.tipbar{margin-top:20px;padding:17px;border-left:4px solid var(--green);background:#eef5ff;color:#29415f;border-radius:8px}
+footer{text-align:center;padding:35px 6%;color:var(--muted);border-top:1px solid var(--line);margin-top:50px}
+@media(max-width:650px){nav{display:none}.hero{min-height:560px;padding-top:55px}h1{letter-spacing:-2px}.detail-top{display:block}.close{margin-top:15px}.step{grid-template-columns:38px 1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚽ <span>Minjun’s</span> Academy</div>
+<nav><a href="#skills">Skills</a><a href="#training">Training</a><a href="#tips">Tips</a></nav>
+</header>
+
+<div class="hero">
+<div class="hero-inner">
+<span class="badge">SKILLS LAB • FOOTBALL TUTORIALS</span>
+<h1>Train hard.<br><span>Play smarter.</span></h1>
+<p>Interactive tutorials that break football skills into simple steps. Pick a skill below and follow the technique from start to finish.</p>
+<a class="cta" href="#skills">Explore Skills ↓</a>
+</div>
+</div>
+
+<section id="skills">
+<div class="heading"><small>CHOOSE A SKILL</small><h2>Master the basics</h2><p>Tap any topic to open its step-by-step tutorial.</p></div>
+<div class="grid">
+<button class="skill" onclick="showSkill('dribbling')"><span class="num">01</span><div class="emoji">🕺</div><h3>Dribbling</h3><p>Control the ball and beat defenders.</p><span class="go">VIEW STEPS →</span></button>
+<button class="skill" onclick="showSkill('shooting')"><span class="num">02</span><div class="emoji">🎯</div><h3>Shooting</h3><p>Improve your technique and accuracy.</p><span class="go">VIEW STEPS →</span></button>
+<button class="skill" onclick="showSkill('passing')"><span class="num">03</span><div class="emoji">🤝</div><h3>Passing</h3><p>Make cleaner and more accurate passes.</p><span class="go">VIEW STEPS →</span></button>
+<button class="skill" onclick="showSkill('defending')"><span class="num">04</span><div class="emoji">🛡️</div><h3>Defending</h3><p>Stay balanced and defend intelligently.</p><span class="go">VIEW STEPS →</span></button>
+<button class="skill" onclick="showSkill('speed')"><span class="num">05</span><div class="emoji">⚡</div><h3>Speed & Agility</h3><p>Move faster while staying under control.</p><span class="go">VIEW STEPS →</span></button>
+<button class="skill" onclick="showSkill('iq')"><span class="num">06</span><div class="emoji">🧠</div><h3>Football IQ</h3><p>Make better decisions before receiving the ball.</p><span class="go">VIEW STEPS →</span></button>
+</div>
+</section>
+
+<section id="tutorial">
+<div id="dribbling" class="detail-wrap"><div class="detail"><div class="detail-top"><div><div class="badge">TUTORIAL 01</div><h2>🕺 Dribbling</h2><p class="detail-intro">The goal is to keep the ball close enough that you can change direction quickly.</p></div><button class="close" onclick="closeTutorial()">Close ×</button></div><div class="steps">
+<div class="step"><div class="step-num">1</div><div><h4>Get into a balanced stance</h4><p>Keep your knees slightly bent and your body relaxed so you can move in any direction.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h4>Use small touches</h4><p>Touch the ball with the inside, outside and sole of your foot. Avoid pushing it too far ahead.</p></div></div>
+<div class="step"><div class="step-num">3</div><div><h4>Change direction</h4><p>Slow down, shift your body, then accelerate into the new direction.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h4>Look up</h4><p>Practice lifting your head between touches so you can see teammates, defenders and space.</p></div></div>
+</div><div class="tipbar">💡 Tip: Start slowly. Speed comes after you can control every touch.</div></div></div>
+
+<div id="shooting" class="detail-wrap"><div class="detail"><div class="detail-top"><div><div class="badge">TUTORIAL 02</div><h2>🎯 Shooting</h2><p class="detail-intro">Good shooting starts with balance and clean contact, not just power.</p></div><button class="close" onclick="closeTutorial()">Close ×</button></div><div class="steps">
+<div class="step"><div class="step-num">1</div><div><h4>Place your support foot</h4><p>Put your non-kicking foot beside the ball and point it roughly toward your target.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h4>Keep your eyes on the ball</h4><p>Focus on the contact point while you swing through.</p></div></div>
+<div class="step"><div class="step-num">3</div><div><h4>Strike cleanly</h4><p>Use the laces for a driven shot and keep your ankle firm at contact.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h4>Follow through</h4><p>Let your kicking leg continue toward the target instead of stopping suddenly.</p></div></div>
+</div><div class="tipbar">💡 Tip: Practice placing shots into corners before trying to hit the ball as hard as possible.</div></div></div>
+
+<div id="passing" class="detail-wrap"><div class="detail"><div class="detail-top"><div><div class="badge">TUTORIAL 03</div><h2>🤝 Passing</h2><p class="detail-intro">Accurate passing is about technique, timing and awareness.</p></div><button class="close" onclick="closeTutorial()">Close ×</button></div><div class="steps">
+<div class="step"><div class="step-num">1</div><div><h4>Scan first</h4><p>Look around before the ball reaches you so you know where your next pass can go.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h4>Open your body</h4><p>Position yourself so you can receive and play the next pass without unnecessary extra touches.</p></div></div>
+<div class="step"><div class="step-num">3</div><div><h4>Use the inside of your foot</h4><p>Keep your ankle firm and contact the middle of the ball for a controlled pass.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h4>Pass into useful space</h4><p>Lead your teammate when appropriate instead of always passing directly to their feet.</p></div></div>
+</div></div></div>
+
+<div id="defending" class="detail-wrap"><div class="detail"><div class="detail-top"><div><div class="badge">TUTORIAL 04</div><h2>🛡️ Defending</h2><p class="detail-intro">Smart defending is about patience, positioning and timing.</p></div><button class="close" onclick="closeTutorial()">Close ×</button></div><div class="steps">
+<div class="step"><div class="step-num">1</div><div><h4>Get goal-side</h4><p>Try to stay between the attacker and the goal you are protecting.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h4>Stay balanced</h4><p>Use short steps and avoid crossing your feet so you can react to direction changes.</p></div></div>
+<div class="step"><div class="step-num">3</div><div><h4>Delay the attacker</h4><p>Don't rush into a challenge. Guide the attacker away from dangerous space when possible.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h4>Challenge at the right moment</h4><p>When the ball gets away from the attacker, that can be your chance to win it safely.</p></div></div>
+</div></div></div>
+
+<div id="speed" class="detail-wrap"><div class="detail"><div class="detail-top"><div><div class="badge">TUTORIAL 05</div><h2>⚡ Speed & Agility</h2><p class="detail-intro">Football speed is more than straight-line running: acceleration and direction changes matter.</p></div><button class="close" onclick="closeTutorial()">Close ×</button></div><div class="steps">
+<div class="step"><div class="step-num">1</div><div><h4>Warm up</h4><p>Start with easy movement and dynamic exercises before fast efforts.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h4>Accelerate</h4><p>Practice short bursts where you gradually build speed while keeping good posture.</p></div></div>
+<div class="step"><div class="step-num">3</div><div><h4>Change direction</h4><p>Use controlled cuts and quick steps instead of trying to make every movement maximal.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h4>Recover</h4><p>Take enough rest between hard efforts so your technique stays sharp.</p></div></div>
+</div></div></div>
+
+<div id="iq" class="detail-wrap"><div class="detail"><div class="detail-top"><div><div class="badge">TUTORIAL 06</div><h2>🧠 Football IQ</h2><p class="detail-intro">Better decisions often come from looking around before you receive the ball.</p></div><button class="close" onclick="closeTutorial()">Close ×</button></div><div class="steps">
+<div class="step"><div class="step-num">1</div><div><h4>Scan your surroundings</h4><p>Check your shoulders before receiving to locate teammates, defenders and open space.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h4>Think one step ahead</h4><p>Try to know your next action before the ball reaches you.</p></div></div>
+<div class="step"><div class="step-num">3</div><div><h4>Use space</h4><p>Move into useful spaces instead of always standing close to the ball.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h4>Watch the game</h4><p>When watching football, pause and predict what a player will do before the action happens.</p></div></div>
+</div></div></div>
+</section>
+
+<section id="training">
+<div class="heading"><small>30-MINUTE SESSION</small><h2>Put it together</h2><p>A simple practice structure for your next session.</p></div>
+<div class="grid">
+<div class="skill"><div class="emoji">🔥</div><h3>5 min</h3><p>Warm up and easy ball touches.</p></div>
+<div class="skill"><div class="emoji">⚽</div><h3>10 min</h3><p>Ball mastery and dribbling.</p></div>
+<div class="skill"><div class="emoji">🎯</div><h3>10 min</h3><p>Passing or shooting practice.</p></div>
+<div class="skill"><div class="emoji">🧘</div><h3>5 min</h3><p>Easy recovery and technique review.</p></div>
+</div>
+</section>
+
+<section id="tips">
+<div class="heading"><small>COACH'S NOTES</small><h2>Quick tips</h2></div>
+<div class="grid">
+<div class="skill"><h3>👀 Look up</h3><p>Don't keep your eyes on the ball for every touch.</p></div>
+<div class="skill"><h3>🦶 Train both feet</h3><p>Use your weaker foot regularly so you have more options.</p></div>
+<div class="skill"><h3>🎯 Accuracy first</h3><p>Build clean technique before adding more speed or power.</p></div>
+</div>
+</section>
+
+<footer>⚽ Minjun’s Academy · Train smart. Enjoy the game.</footer>
+
+<script>
+function showSkill(id){
+ document.querySelectorAll('.detail-wrap').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ setTimeout(()=>document.getElementById('tutorial').scrollIntoView({behavior:'smooth',block:'start'}),30);
+}
+function closeTutorial(){
+ document.querySelectorAll('.detail-wrap').forEach(x=>x.classList.remove('active'));
+ document.getElementById('skills').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
